@@ -1,0 +1,55 @@
+/* hero, tissue lab and result cards added for the WACV 2027 version of the page */
+.vb-nav .brand { white-space: nowrap; }
+.wordmark { font-family: 'Google Sans', sans-serif; font-weight: 700; font-size: clamp(2.5rem, 7.2vw, 4.7rem); line-height: 1; letter-spacing: -.03em; margin: .5rem 0 .7rem; background: var(--grad); background-size: 180% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 9s ease-in-out infinite alternate; padding-bottom: .08em; }
+@keyframes sheen { to { background-position: 100% 0; } }
+.vb-hero .publication-title { font-size: clamp(1.4rem, 3.6vw, 2.2rem); }
+.vb-hero .publication-title { max-width: 1060px; } .vb-hero .tagline { max-width: 800px; text-wrap: balance; }
+.venue-lock { display: inline-flex; align-items: stretch; background: linear-gradient(90deg, #13284a 50%, #fff 50%); border-radius: 16px; overflow: hidden; box-shadow: 0 14px 34px rgba(19,40,74,.28); margin-bottom: 1rem; transition: transform .2s, box-shadow .2s; }
+.venue-lock:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(19,40,74,.36); }
+.venue-lock img { height: 92px; width: auto; display: block; }
+.venue-lock .vt { display: flex; flex-direction: column; justify-content: center; text-align: left; padding: .5rem 1.2rem; background: #fff; border: 1px solid var(--line); border-left: 0; border-radius: 0 16px 16px 0; font-family: 'Google Sans', sans-serif; color: var(--navy); line-height: 1.3; }
+.venue-lock .vt b { font-size: 1.3rem; color: #86268F; } .venue-lock .vt span { font-size: .86rem; } .venue-lock .vt small { color: var(--muted); font-size: .78rem; }
+@media (max-width: 560px) { .venue-lock img { height: 66px; } .venue-lock .vt { padding: .35rem .7rem; } .venue-lock .vt b { font-size: 1.02rem; } .venue-lock .vt span { font-size: .74rem; } .venue-lock .vt small { font-size: .68rem; } }
+.nips-band .logo img { border-radius: 12px; }
+
+/* tissue lab */
+.lab { max-width: 1000px; margin: 1.6rem auto 0; background: radial-gradient(700px 420px at 30% 40%, #24406f, transparent 70%), #101f3c; color: #fff; border-radius: 22px; padding: 1.1rem 1.2rem 1.2rem; box-shadow: 0 24px 60px rgba(16,31,60,.38); text-align: left; }
+.lab-h { display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; font-family: 'Google Sans', sans-serif; margin-bottom: .8rem; }
+.lab-h .tag { background: #E69F00; color: #231600; font-weight: 700; border-radius: 6px; padding: .12rem .5rem; font-size: .72rem; letter-spacing: 1px; text-transform: uppercase; }
+.lab .ctl { justify-content: center; } .lab .seg { background: rgba(255,255,255,.12); } .lab .seg button { color: #d3def0; } .lab .seg button:hover { color: #fff; } .lab .seg button.on { background: #fff; color: var(--navy); }
+.lab-g { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(0,1fr); gap: 1.2rem; align-items: center; }
+.lab-c { position: relative; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; outline-offset: 4px; }
+.lab-c canvas { display: block; width: 100%; }
+.lab-l { position: absolute; top: .3rem; font-family: 'Google Sans', sans-serif; font-size: .8rem; font-weight: 700; padding: .18rem .65rem; border-radius: 999px; background: rgba(255,255,255,.16); pointer-events: none; }
+.lab-l.l { left: .2rem; } .lab-l.r { right: .2rem; background: #E69F00; color: #231600; }
+.lab-k { font-size: .78rem; color: #b9c7de; text-transform: uppercase; letter-spacing: 1.2px; font-family: 'Google Sans', sans-serif; }
+.lab-n { font-family: 'Google Sans', sans-serif; font-weight: 700; font-size: clamp(3.2rem, 8vw, 5rem); line-height: 1; font-variant-numeric: tabular-nums; margin: .15rem 0 .5rem; transition: color .4s; }
+.lab-m { display: grid; gap: .3rem; margin-bottom: .55rem; font-size: .82rem; color: #d3def0; } .lab-m .row { display: flex; justify-content: space-between; }
+.lab-m .tr { height: 12px; border-radius: 999px; background: rgba(255,255,255,.14); overflow: hidden; } .lab-m .fl { height: 100%; border-radius: 999px; transition: width .7s cubic-bezier(.2,.8,.2,1); width: 0; }
+.lab-b { border: 0; cursor: pointer; border-radius: 999px; padding: .6rem 1.2rem; font-family: 'Google Sans', sans-serif; font-weight: 700; font-size: .95rem; background: #D9483B; color: #fff; transition: transform .15s, background .2s; margin: .35rem 0 .5rem; }
+.lab-b:hover { transform: translateY(-1px); } .lab-b.back { background: #009E73; }
+.lab-t { font-size: .9rem; line-height: 1.55; color: #dfe7f4; min-height: 6.2em; margin: 0; }
+.lab-s { display: flex; align-items: center; justify-content: center; gap: .5rem; font-size: .76rem; color: #b9c7de; margin-top: .7rem; flex-wrap: wrap; } .lab-s i.g { width: 120px; height: 9px; border-radius: 9px; background: linear-gradient(90deg,#3b0f70,#8c2981,#de4968,#fe9f6d,#fcfdbf); display: inline-block; }
+@media (max-width: 760px) { .lab-g { grid-template-columns: 1fr; } .lab-t { min-height: 0; } }
+
+/* encoder picker, patch lab, tile grid */
+.picks { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: 0 0 .6rem; }
+.pick { border: 2px solid var(--c); background: #fff; color: var(--navy); border-radius: 999px; padding: .22rem .8rem; font-family: 'Google Sans', sans-serif; font-weight: 600; font-size: .84rem; cursor: pointer; transition: background .2s, color .2s; } .pick.on { background: var(--c); color: #fff; }
+.pick.on.dk { color: #231600; }
+.patches { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin-bottom: 1.1rem; }
+.patch { border: 0; background: none; cursor: pointer; text-align: center; font-family: 'Google Sans', sans-serif; padding: 0; color: var(--navy); }
+.patch .rg { position: relative; width: 100%; max-width: 170px; margin: 0 auto .4rem; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--c) calc(var(--p) * 1%), #e4e9f1 0); padding: 11px; transition: transform .25s, box-shadow .25s; }
+.patch .rg img { width: 100%; height: 100%; border-radius: 50%; display: block; border: 3px solid #fff; object-fit: cover; }
+.patch.on .rg, .patch:hover .rg { transform: scale(1.05); box-shadow: 0 12px 26px rgba(20,48,77,.2); }
+.patch b { display: block; font-size: 1.25rem; } .patch span { font-size: .84rem; color: var(--muted); }
+.cmp { position: relative; max-width: 420px; aspect-ratio: 1; margin: 0 auto 1.1rem; border-radius: 18px; overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; box-shadow: 0 14px 34px rgba(20,48,77,.2); }
+.cmp img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.cmp .hd { position: absolute; top: 0; bottom: 0; width: 3px; background: #fff; transform: translateX(-1.5px); } .cmp .hd::after { content: '\2194'; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--navy); display: grid; place-items: center; font-weight: 700; }
+.cmp em { position: absolute; bottom: .6rem; font-style: normal; font-size: .78rem; font-weight: 700; color: #fff; background: rgba(16,31,60,.82); border-radius: 999px; padding: .15rem .6rem; } .cmp em.l { left: .6rem; } .cmp em.r { right: .6rem; }
+.rescard { margin-bottom: 1.2rem !important; max-width: 1000px !important; }
+.paperfigs { max-width: 1000px; margin: 0 auto; } .paperfigs > summary { cursor: pointer; font-family: 'Google Sans', sans-serif; font-weight: 700; color: var(--navy); background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .7rem 1rem; margin-bottom: .8rem; }
+.tissue-band { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 1.6rem; align-items: center; max-width: 1000px; margin: 0 auto 1.6rem; background: #14284b; color: #fff; border-radius: 20px; padding: 1.2rem 1.5rem; overflow: hidden; }
+.tissue-band img { width: 100%; display: block; } .tissue-band h3 { font-family: 'Google Sans', sans-serif; font-size: clamp(1.2rem, 2.8vw, 1.7rem); font-weight: 700; line-height: 1.25; margin-bottom: .5rem; } .tissue-band h3 span { color: #E69F00; } .tissue-band p { color: #d3def0; font-size: .95rem; line-height: 1.6; } .tissue-band small { display: block; color: #a9b9d4; margin-top: .6rem; } .tissue-band small a { color: #d3def0; text-decoration: underline; }
+@media (max-width: 640px) { .tissue-band { grid-template-columns: 1fr; text-align: center; } .tissue-band img { max-width: 240px; margin: 0 auto; } .patches { grid-template-columns: 1fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { .wordmark { animation: none; } .lab-m .fl, .patch .rg { transition: none; } }
+.nips-band .meta svg { margin-right: .35rem; color: #6b3fa0; }

@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="static/css/index.css">
   <link rel="stylesheet" href="static/css/page.css">
   <link rel="stylesheet" href="static/css/extras.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314284b'/><circle cx='11' cy='12' r='5' fill='%23de4968'/><circle cx='21' cy='12' r='5' fill='%23fe9f6d'/><circle cx='16' cy='21' r='5' fill='%238c2981'/></svg>">
   <style>
     :root {
       --navy: #0b2545; --blue: #0072B2; --accent: #009E73;
@@ -92,6 +93,7 @@
     @media (prefers-reduced-motion: reduce) { .flow .ar::after { animation: none; left: 0; width: 100%; } }
     @media (max-width: 560px) { .flow { grid-template-columns: 1fr 22px 1fr 22px 1fr; } .flow .nd { font-size: .74rem; padding: .4rem .3rem; } }
   </style>
+  <link rel="stylesheet" href="static/css/lab.css">
   <script defer src="static/js/fontawesome.all.min.js"></script>
 </head>
 <body>
@@ -100,6 +102,7 @@
   <div class="inner">
     <a class="brand" href="#top">Decodability Under Control</a>
     <div class="links">
+      <a href="#lab">Tissue lab</a>
       <a href="#venue">CVPath @ WACV</a>
       <a href="#origin">ME 592 project</a>
       <a href="#tldr">TL;DR</a>
@@ -119,12 +122,16 @@
 <section class="hero vb-hero" id="top">
   <div class="hero-body">
     <div class="container is-max-desktop has-text-centered">
+      <a class="venue-lock" href="https://cvpath-vision4neuro.github.io/wacv2027/" target="_blank" rel="noopener" aria-label="CVPath and Vision4Neuro workshop at WACV 2027">
+        <img src="static/images/wacv2027_logo.png" alt="WACV 2027, January 4 to 8, Orlando, Florida" width="1100" height="464">
+        <span class="vt"><b>CVPath</b><span>Vision for Biomedical Discovery</span><small>WACV 2027 Workshop, January 4, 2027</small></span>
+      </a>
       <div class="badge-row">
         <a class="pill cv" href="https://openreview.net/forum?id=ST0JbblQwz" target="_blank" rel="noopener"><i class="fas fa-microscope"></i> CVPath @ WACV 2027</a>
         <span class="pill acc">Accepted</span>
         <a class="pill cls" href="#origin"><i class="fas fa-graduation-cap"></i> ME 592 class project</a>
       </div>
-      <h1 class="title is-1 publication-title"><span class="grad-text">Decodability Under Control</span>: A Training-Free Audit of Molecular Signal in Pathology Foundation Models</h1>
+      <h1 class="title is-1 publication-title"><span class="wordmark" style="display:block">Decodability Under Control</span>A Training-Free Audit of Molecular Signal in Pathology Foundation Models</h1>
       <p class="tagline">Five frozen encoders, one frozen probe, four controls. A high gene-expression score from H&amp;E is only the first measurement; the controls show where the signal comes from.</p>
 
       <div class="publication-authors">
@@ -148,12 +155,22 @@
         <span class="link-block"><a href="#BibTeX" class="button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-quote-right"></i></span><span>BibTeX</span></a></span>
       </div>
 
-      <!-- interactive demo -->
-      <div class="demo" id="demo" aria-label="Interactive: UNI decodability under each condition">
-        <div class="dq"><span class="tag">Try it</span><span>Switch the target. Which conditions keep the UNI signal, and which remove it?</span></div>
-        <div class="ctl" id="demo-ctl"></div>
-        <div class="cond" id="demo-bars"></div>
-        <p class="demo-note" id="demo-note">&nbsp;</p>
+      <!-- tissue lab -->
+      <div class="lab" id="lab">
+        <div class="lab-h"><span class="tag">Try it</span><span>Drag across a real tissue section. Then shuffle its labels.</span></div>
+        <div class="ctl"><div id="lab-o"></div><div id="lab-p"></div></div>
+        <div class="lab-g">
+          <div class="lab-c" id="lab-c" tabindex="0" role="slider" aria-label="Boundary between the measured map and the prediction" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="lab-l l" id="lab-l">Measured</span><span class="lab-l r" id="lab-r">TabPFN prediction</span></div>
+          <div>
+            <div class="lab-k">Correlation with the prediction (PCC)</div>
+            <div class="lab-n" id="lab-n">0.61</div>
+            <div class="lab-m"><div class="row"><span>Match at each spot</span></div><div class="tr"><div class="fl" id="lab-f1"></div></div></div>
+            <div class="lab-m"><div class="row"><span>Section values kept</span><b>100%</b></div><div class="tr"><div class="fl" id="lab-f2" style="background:#56B4E9"></div></div></div>
+            <button class="lab-b" id="lab-b" type="button">Shuffle the labels</button>
+            <p class="lab-t" id="lab-t" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="lab-s"><span>low</span><i class="g"></i><span>high pathway activity</span><span>Example sections from the paper&rsquo;s spatial figure</span></div>
       </div>
 
       <div class="stat-strip">
@@ -171,15 +188,16 @@
   <div class="container reveal">
     <div class="nips-band">
       <div class="in">
-        <div class="logo" style="display:grid;place-items:center;height:76px;border-radius:12px;background:#f2eefa;color:#4b2a7b;font-family:'Google Sans',sans-serif;font-weight:700;font-size:1.35rem;line-height:1.1">CVPath<br><small style="font-size:.72rem;font-weight:600">@ WACV 2027</small></div>
+        <div class="logo" style="width:190px"><img src="static/images/wacv2027_logo.png" alt="WACV 2027 logo" width="1100" height="464"></div>
         <div>
           <div class="k">WACV 2027 workshop &middot; short paper</div>
           <h2>Accepted at the <a href="https://openreview.net/forum?id=ST0JbblQwz" target="_blank" rel="noopener">CVPath workshop at WACV 2027</a></h2>
           <p>The program chairs accepted the paper for the CVPath and Vision4Neuro short-paper track. The reviewers found the question timely and the protocol simple, training-free and well controlled, and they named the within-section permutation as a control that other groups could adopt. Alloy Das will present the work in person at the workshop.</p>
-          <div class="meta"><span><i class="fas fa-check-circle"></i>Decision: Accept</span><span><i class="fas fa-user"></i>Presenter (upcoming): Alloy Das</span><span><i class="fas fa-file-alt"></i>Non-archival short paper</span></div>
+          <div class="meta"><span><i class="fas fa-check-circle"></i>Decision: Accept</span><span><i class="fas fa-user"></i>Presenter (upcoming): Alloy Das</span><span><i class="fas fa-file-alt"></i>Non-archival short paper</span><span><i class="fas fa-calendar-alt"></i>Combined poster session: Monday, January 4, 2027, 3:00&ndash;4:00 PM ET</span><span><i class="fas fa-map-marker-alt"></i>WACV exhibit hall, Disney Springs, Lake Buena Vista, Florida</span></div>
         </div>
         <div class="go">
           <a class="p" href="https://openreview.net/forum?id=ST0JbblQwz" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> OpenReview forum &amp; reviews</a>
+          <a class="s" href="https://cvpath-vision4neuro.github.io/wacv2027/program.html" target="_blank" rel="noopener"><i class="fas fa-calendar-alt"></i> Workshop program</a>
           <a class="s" href="#limits"><i class="fas fa-tasks"></i> What we add for the workshop</a>
           <a class="s" href="#BibTeX"><i class="fas fa-quote-right"></i> Cite</a>
         </div>
@@ -220,6 +238,10 @@
 <section class="section" id="pipeline">
   <div class="container reveal">
     <div class="sec-head"><span class="sec-kicker">Method</span><h2 class="title is-3">One frozen pipeline</h2></div>
+    <div class="tissue-band">
+      <img src="static/images/hero_tissue.jpg" alt="Breast tissue section: the H&amp;E image on the left half and measured ERBB2 expression on the right half" loading="lazy">
+      <div><h3>The image is cheap. The <span>molecular map</span> is not.</h3><p>Left half: the H&amp;E image of a breast section. Right half: measured <i>ERBB2</i> expression on the same tissue. The audit asks how much of the right side a frozen encoder can read from the left.</p><small>Image: 10x Genomics, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (cropped, recolored).</small></div>
+    </div>
     <div class="fig-card">
       <img class="zoomable" src="static/images/overview.png" alt="Audit pipeline: spatially paired H&amp;E and transcriptomics, a frozen pathology foundation model, and a frozen TabPFN probe that decodes gene expression and pathway activity with no task-specific gradient updates">
       <p class="description">A frozen TabPFN probe decodes frozen embeddings of H&amp;E spots into gene and pathway targets. Neither the encoder nor the probe is updated. Click the figure to zoom.</p>
@@ -250,6 +272,13 @@
       <div class="g-track"><span class="g-fill" id="g-fill"></span><span class="g-band" id="g-band" style="display:none"></span><span class="g-base" id="g-base"><span>matched 0.303</span></span></div>
       <div class="g-axis"><span>0</span><span>UNI pathway PCC</span><span>0.32</span></div>
     </div>
+    <!-- every condition as a bar -->
+      <div class="demo" style="max-width:880px;margin:0 auto 1.2rem" id="demo" aria-label="Interactive: UNI decodability under each condition">
+        <div class="dq"><span class="tag">Try it</span><span>Switch the target. Which conditions keep the UNI signal, and which remove it?</span></div>
+        <div class="ctl" id="demo-ctl"></div>
+        <div class="cond" id="demo-bars"></div>
+        <p class="demo-note" id="demo-note">&nbsp;</p>
+      </div>
     <div class="contrib" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
       <div class="cc"><span class="id">1 &middot; Negative controls</span><h3>Is the signal real?</h3><p>Shuffle the context labels, or replace the encoder with random features. A real signal falls to zero under both.</p></div>
       <div class="cc"><span class="id">2 &middot; Cross-organ</span><h3>Does it transfer?</h3><p>Draw the context from other organs. Organs differ in biology, gene panel and technology, so this is a transfer bound.</p></div>
@@ -272,6 +301,19 @@
 <section class="section is-tint" id="organs">
   <div class="container reveal">
     <div class="sec-head"><span class="sec-kicker">Interactive</span><h2 class="title is-3">Transfer and section control, organ by organ</h2></div>
+    <div class="chart-card rescard">
+      <div class="rq-head"><span class="rq-id">Test 2</span><span class="rq-topic">Other organs</span><span class="ans mid">UNI loses 62% on average</span></div>
+      <h3 class="ch-title">Does the signal transfer to another organ?</h3>
+      <p class="ch-sub">Pathway PCC with labeled spots from the same organ and from other organs. Pick an encoder or click a line.</p>
+      <div id="ood-ctl"></div><div id="ch-ood"></div><p class="demo-note" id="ch-ood-n"></p>
+    </div>
+    <div class="chart-card rescard">
+      <div class="rq-head"><span class="rq-id">Test 4</span><span class="rq-topic">Shuffle inside each section</span><span class="ans open">9 of 12 pairs score higher shuffled</span></div>
+      <h3 class="ch-title">How much score does section structure support on its own?</h3>
+      <p class="ch-sub">Matched runs use 512 labeled spots and shuffled runs use 256, so compare the pattern, not the size of the gap.</p>
+      <div id="sec-ctl"></div><div id="ch-sec"></div><p class="demo-note" id="ch-sec-n"></p>
+    </div>
+    <details class="paperfigs"><summary>Show the original paper figures</summary>
     <div class="chart-card" style="max-width:880px">
       <h3 class="ch-title">Pathway PCC for all five encoders</h3>
       <p class="ch-sub">Pick an organ. Left: in-organ (IID) against cross-organ (OOD) context; the dashed line marks random features. Right: matched decodability (K&nbsp;=&nbsp;512, solid) against the within-section permutation (K&nbsp;=&nbsp;256, hatched).</p>
@@ -283,6 +325,7 @@
       <div class="enc-key"><span style="--c:#0072B2">UNI</span><span style="--c:#E69F00">Phikon</span><span style="--c:#009E73">Phikon-v2</span><span style="--c:#56B4E9">Lunit</span><span style="--c:#D55E00">CTransPath</span></div>
       <p class="organ-note" id="organ-note">&nbsp;</p>
     </div>
+    </details>
     <div class="takeaway"><span class="icon"><i class="fas fa-lightbulb"></i></span><span>The within-section control runs at half the matched context, so the gap between the two bars is not a clean effect size. The control score itself shows what <b>section-level structure alone</b> can support.</span></div>
   </div>
 </section>
@@ -290,8 +333,13 @@
 <!-- Perturbations -->
 <section class="section" id="perturb">
   <div class="container reveal">
-    <div class="sec-head"><span class="sec-kicker">Stress test</span><h2 class="title is-3">Image perturbations barely move the signal</h2></div>
-    <div class="chart-card" style="max-width:720px">
+    <div class="sec-head"><span class="sec-kicker">Stress test</span><h2 class="title is-3">Most of the signal survives image changes</h2></div>
+    <div class="chart-card" style="max-width:1000px">
+      <div class="rq-head"><span class="rq-id">Test 3</span><span class="rq-topic">Image changes</span><span class="ans yes">Mostly stable</span></div>
+      <h3 class="ch-title">Pick a change and drag to compare it with the original</h3>
+      <p class="ch-sub">Each ring shows the share of the clean UNI score that remains. The patches illustrate each type of change.</p>
+      <div class="patches" id="patches"></div>
+      <div class="cmp" id="cmp" tabindex="0" role="slider" aria-label="Original against changed patch" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img id="cmp-b" src="static/images/p_blur.jpg" alt="Changed H&amp;E patch"><img id="cmp-a" src="static/images/p_clean.jpg" alt="Original H&amp;E patch"><span class="hd" id="cmp-h"></span><em class="l">Original</em><em class="r" id="cmp-t">Heavy blur</em></div>
       <h3 class="ch-title">Share of the clean UNI pathway PCC (0.294) that is retained</h3>
       <p class="ch-sub">Averaged over the eight species and technology groups.</p>
       <div class="meters">
@@ -367,5 +415,7 @@
 
 <script src="static/js/ui.js"></script>
 <script src="static/js/site.js"></script>
+<script src="static/js/spots.js"></script>
+<script src="static/js/lab.js"></script>
 </body>
 </html>
